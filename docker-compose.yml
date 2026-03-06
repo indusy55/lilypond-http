@@ -1,0 +1,33 @@
+services:
+  lilypond-http:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lilypond-http:latest
+    container_name: lilypond-http
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      SERVER_PORT: "3000"
+      DEVELOPMENT: "false"
+      LOG_LEVEL: "info"
+      CACHE_DIR: "/app/cache"
+      TEMP_DIR: "/app/tmp"
+      RATE_LIMIT_MAX: "600"
+      RATE_LIMIT_WINDOW: "1m"
+      MAX_CONCURRENT_RENDERS: "2"
+      RENDER_QUEUE_TIMEOUT: "5s"
+      COMMAND_TIMEOUT: "30s"
+      MAX_SOURCE_BYTES: "262144"
+      MAX_OUTPUT_BYTES: "10485760"
+      CACHE_TTL: "24h"
+      CACHE_MAX_BYTES: "268435456"
+      CACHE_MAX_ITEMS: "500"
+    volumes:
+      - lilypond-cache:/app/cache
+      - lilypond-tmp:/app/tmp
+
+volumes:
+  lilypond-cache:
+  lilypond-tmp:

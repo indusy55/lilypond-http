@@ -1,0 +1,35 @@
+# Build outputs
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Coverage
+coverage.out
+coverage.txt
+*.coverprofile
+
+# Go workspace/cache files
+go.work
+go.work.sum
+
+# Local runtime data
+/tmp/
+/cache/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE/editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

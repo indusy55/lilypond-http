@@ -1,0 +1,7 @@
+.git
+.gitignore
+tmp
+cache
+.DS_Store
+*.log
+docs
