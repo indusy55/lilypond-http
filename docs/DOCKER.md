@@ -13,10 +13,13 @@ docker run -d \
   -e LOG_LEVEL=info \
   -e CACHE_DIR=/app/cache \
   -e TEMP_DIR=/app/tmp \
+  -e CACHE_CLEANUP_INTERVAL=10m \
   -v lilypond-cache:/app/cache \
   -v lilypond-tmp:/app/tmp \
   lilypond-http:latest
 ```
+
+可选：`CACHE_CLEANUP_INTERVAL=0` 可关闭定时清理（仍保留写入后触发清理）。
 
 ## 方案 B：`docker compose`（推荐）
 

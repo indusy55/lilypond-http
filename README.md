@@ -142,6 +142,7 @@ cmd/server
 - `CACHE_TTL`（默认 `24h`）
 - `CACHE_MAX_BYTES`（默认 `256MB`）
 - `CACHE_MAX_ITEMS`（默认 `500`）
+- `CACHE_CLEANUP_INTERVAL`（默认 `10m`，`0` 表示关闭定时清理）
 
 ### 代理与真实 IP（用于限流）
 
@@ -180,6 +181,7 @@ docker run -d \
   -e LOG_LEVEL=info \
   -e CACHE_DIR=/app/cache \
   -e TEMP_DIR=/app/tmp \
+  -e CACHE_CLEANUP_INTERVAL=10m \
   -v lilypond-cache:/app/cache \
   -v lilypond-tmp:/app/tmp \
   lilypond-http:latest
@@ -197,4 +199,5 @@ docker compose up -d --build
 
 - SVG 默认关闭 point-and-click（防止泄露宿主机路径）
 - 缓存键包含 LilyPond 版本与参数，避免配置变化导致脏缓存
+- 缓存清理支持“写入触发 + 可配置定时任务”双机制
 - `render/json` 始终返回 `pages[]`，调用方不需要处理单页/多页分支

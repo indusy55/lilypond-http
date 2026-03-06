@@ -193,6 +193,7 @@ pkg/executil
 - 缓存键加入 LilyPond 版本/参数，避免脏缓存
 - 原子写缓存（临时文件 + rename）
 - 缓存清理去抖（避免并发触发大量清理协程）
+- 定时清理任务可配置（`CACHE_CLEANUP_INTERVAL`，`0` 可关闭）
 
 ---
 

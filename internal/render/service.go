@@ -84,7 +84,7 @@ func NewService(cfg *config.Config, log logger.Logger) *Service {
 		zap.Int("max_concurrent_renders", semSize),
 	)
 
-	return &Service{
+	service := &Service{
 		cfg:          cfg,
 		log:          baseLog,
 		cacheDir:     cfg.CacheDir,
@@ -92,6 +92,25 @@ func NewService(cfg *config.Config, log logger.Logger) *Service {
 		sem:          make(chan struct{}, semSize),
 		cachePruneCh: make(chan struct{}, 1),
 	}
+	service.startCachePruneScheduler()
+	return service
+}
+
+func (s *Service) startCachePruneScheduler() {
+	interval := s.cfg.CacheCleanupInterval
+	if interval == 0 {
+		s.log.Info("periodic cache cleanup disabled")
+		return
+	}
+	s.log.Info("periodic cache cleanup enabled", zap.Duration("interval", interval))
+	s.scheduleCachePrune()
+	ticker := time.NewTicker(interval)
+	go func() {
+		defer ticker.Stop()
+		for range ticker.C {
+			s.scheduleCachePrune()
+		}
+	}()
 }
 
 func (s *Service) IsFormatSupported(format string) bool {

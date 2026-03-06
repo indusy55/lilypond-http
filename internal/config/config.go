@@ -17,6 +17,7 @@ type Config struct {
 	CacheTTL             time.Duration `mapstructure:"CACHE_TTL"`
 	CacheMaxBytes        int64         `mapstructure:"CACHE_MAX_BYTES"`
 	CacheMaxItems        int           `mapstructure:"CACHE_MAX_ITEMS"`
+	CacheCleanupInterval time.Duration `mapstructure:"CACHE_CLEANUP_INTERVAL"`
 	ServerPort           string        `mapstructure:"SERVER_PORT"`
 	ServerConcurrency    int           `mapstructure:"SERVER_CONCURRENCY"`
 	BodyLimit            int           `mapstructure:"BODY_LIMIT"`
@@ -53,6 +54,7 @@ func Load() (*Config, error) {
 	viper.SetDefault("CACHE_TTL", "24h")
 	viper.SetDefault("CACHE_MAX_BYTES", 256*1024*1024)
 	viper.SetDefault("CACHE_MAX_ITEMS", 500)
+	viper.SetDefault("CACHE_CLEANUP_INTERVAL", "10m")
 	viper.SetDefault("SERVER_PORT", "3000")
 	viper.SetDefault("SERVER_CONCURRENCY", 2048)
 	viper.SetDefault("BODY_LIMIT", 2*1024*1024)
@@ -101,6 +103,13 @@ func Load() (*Config, error) {
 	}
 	if cfg.ProxyHeader == "" {
 		cfg.ProxyHeader = "X-Forwarded-For"
+	}
+	// 定时清理间隔：
+	// - >0：启用定时清理任务
+	// - =0：关闭定时清理（仍保留写入后触发清理）
+	// - <0：回退到默认值，避免错误配置导致行为异常
+	if cfg.CacheCleanupInterval < 0 {
+		cfg.CacheCleanupInterval = 10 * time.Minute
 	}
 	cfg.TrustedProxies = parseTrustedProxies(cfg.TrustedProxiesRaw)
 	return &cfg, nil

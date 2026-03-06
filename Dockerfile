@@ -33,7 +33,8 @@ ENV SERVER_PORT=3000 \
 	DEVELOPMENT=false \
 	LOG_LEVEL=info \
 	CACHE_DIR=/app/cache \
-	TEMP_DIR=/app/tmp
+	TEMP_DIR=/app/tmp \
+	CACHE_CLEANUP_INTERVAL=10m
 
 VOLUME ["/app/cache", "/app/tmp"]
 

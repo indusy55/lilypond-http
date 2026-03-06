@@ -24,6 +24,7 @@ services:
       CACHE_TTL: "24h"
       CACHE_MAX_BYTES: "268435456"
       CACHE_MAX_ITEMS: "500"
+      CACHE_CLEANUP_INTERVAL: "10m"
     volumes:
       - lilypond-cache:/app/cache
       - lilypond-tmp:/app/tmp

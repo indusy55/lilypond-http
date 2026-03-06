@@ -78,6 +78,7 @@ curl -sS http://localhost:3000/openapi.yaml | head
   - `CACHE_TTL`
   - `CACHE_MAX_BYTES`
   - `CACHE_MAX_ITEMS`
+  - `CACHE_CLEANUP_INTERVAL`（是否为 `0` 导致未启用定时清理）
 
 ### 6.2 怀疑缓存脏数据
 
