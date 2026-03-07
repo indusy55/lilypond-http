@@ -17,6 +17,10 @@ RUN apt-get update \
 		ca-certificates \
 		fontconfig \
 		fonts-dejavu-core \
+		fonts-noto-cjk \
+		fonts-wqy-zenhei \
+		fonts-wqy-microhei \
+		fonts-arphic-uming \
 		lilypond \
 	&& rm -rf /var/lib/apt/lists/*
 
